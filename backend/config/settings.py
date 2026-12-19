@@ -1,19 +1,48 @@
 
 """
-Django settings for config project.
+Django settings for Smart Mining Operation Management System.
 """
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Security
-SECRET_KEY = 'REPLACE_WITH_A_NEW_SECRET_KEY'
-DEBUG = True
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+
+# --------------------------------------------------
+# SECURITY
+# --------------------------------------------------
+
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'local-development-key-change-before-deployment'
+)
+
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+]
+
+render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+
+if render_host:
+    ALLOWED_HOSTS.append(render_host)
+
+extra_hosts = os.environ.get('ALLOWED_HOSTS', '')
+
+if extra_hosts:
+    ALLOWED_HOSTS.extend(
+        host.strip()
+        for host in extra_hosts.split(',')
+        if host.strip()
+    )
 
 
-# Application definition
+# --------------------------------------------------
+# APPLICATION DEFINITION
+# --------------------------------------------------
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -36,11 +65,13 @@ INSTALLED_APPS = [
 ]
 
 
-# Middleware
+# --------------------------------------------------
+# MIDDLEWARE
+# --------------------------------------------------
 
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -52,6 +83,10 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'config.urls'
 
+
+# --------------------------------------------------
+# TEMPLATES
+# --------------------------------------------------
 
 TEMPLATES = [
     {
@@ -72,16 +107,33 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
-# Database
+# --------------------------------------------------
+# DATABASE CONFIGURATION
+# --------------------------------------------------
 
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'smart_mining_db',
-        'USER': 'root',
-        'PASSWORD': '9894295542',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
+        'NAME': os.environ.get(
+            'DB_NAME',
+            'smart_mining_db'
+        ),
+        'USER': os.environ.get(
+            'DB_USER',
+            'root'
+        ),
+        'PASSWORD': os.environ.get(
+            'DB_PASSWORD',
+            ''
+        ),
+        'HOST': os.environ.get(
+            'DB_HOST',
+            '127.0.0.1'
+        ),
+        'PORT': os.environ.get(
+            'DB_PORT',
+            '3306'
+        ),
         'OPTIONS': {
             'charset': 'utf8mb4',
         },
@@ -89,7 +141,9 @@ DATABASES = {
 }
 
 
-# Password validation
+# --------------------------------------------------
+# PASSWORD VALIDATION
+# --------------------------------------------------
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -107,47 +161,78 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
+# --------------------------------------------------
+# INTERNATIONALIZATION
+# --------------------------------------------------
 
 LANGUAGE_CODE = 'en-us'
+
 TIME_ZONE = 'Asia/Kolkata'
+
 USE_I18N = True
+
 USE_TZ = True
 
 
-# Static files
+# --------------------------------------------------
+# STATIC FILES
+# --------------------------------------------------
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
-
-# Email
-
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# CORS and CSRF configuration
+# --------------------------------------------------
+# EMAIL CONFIGURATION
+# --------------------------------------------------
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+# --------------------------------------------------
+# CORS AND CSRF CONFIGURATION
+# --------------------------------------------------
 
 CORS_ALLOWED_ORIGINS = [
-    'http://127.0.0.1:5500',
+    origin.strip()
+    for origin in os.environ.get(
+        'CORS_ALLOWED_ORIGINS',
+        'http://127.0.0.1:5500'
+    ).split(',')
+    if origin.strip()
 ]
 
 CORS_ALLOW_CREDENTIALS = True
 
-CSRF_TRUSTED_ORIGINS = [
-    'http://127.0.0.1:5500',
-]
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS.copy()
 
 
-# Session configuration
+# --------------------------------------------------
+# SESSION CONFIGURATION
+# --------------------------------------------------
 
 SESSION_COOKIE_SAMESITE = 'Lax'
+
 CSRF_COOKIE_SAMESITE = 'Lax'
 
 
-# Default primary key
+# --------------------------------------------------
+# PRODUCTION SECURITY
+# --------------------------------------------------
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https'
+    )
+
+
+# --------------------------------------------------
+# DEFAULT PRIMARY KEY
+# --------------------------------------------------
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
