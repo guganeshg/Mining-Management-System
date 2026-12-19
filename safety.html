@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Management — Smart Mining Operation Management System</title>
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body data-page="safety">
+  <div class="app-shell">
+    <aside class="app-sidebar" id="appSidebar" aria-label="Main navigation">
+      <a href="dashboard.html" class="sidebar-brand" title="Smart Mining Operation Management System">
+        <img src="assets/images/logo-mark.svg" alt="Smart Mining Logo">
+        <span class="sidebar-brand-text">
+          <span class="sidebar-brand-name">Smart Mining</span>
+          <span class="sidebar-brand-unit">Operations Portal</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="dashboard.html" class="sidebar-nav-link" data-nav="dashboard" title="Dashboard"><i
+                class="bi bi-grid-1x2"></i><span class="sidebar-link-label">Dashboard</span></a></li>
+          <li><a href="workers.html" class="sidebar-nav-link" data-nav="workers" title="Workers"><i
+                class="bi bi-people"></i><span class="sidebar-link-label">Workers</span></a></li>
+          <li><a href="equipment.html" class="sidebar-nav-link" data-nav="equipment" title="Equipment"><i
+                class="bi bi-truck-flatbed"></i><span class="sidebar-link-label">Equipment</span></a></li>
+          <li><a href="operations.html" class="sidebar-nav-link" data-nav="operations" title="Mining Operations"><i
+                class="bi bi-diagram-3"></i><span class="sidebar-link-label">Mining Operations</span></a></li>
+          <li><a href="production.html" class="sidebar-nav-link" data-nav="production" title="Production"><i
+                class="bi bi-bar-chart-line"></i><span class="sidebar-link-label">Production</span></a></li>
+          <li><a href="safety.html" class="sidebar-nav-link" data-nav="safety" title="Safety Management"><i
+                class="bi bi-shield-check"></i><span class="sidebar-link-label">Safety Management</span></a></li>
+          <li><a href="reports.html" class="sidebar-nav-link" data-nav="reports" title="Reports"><i
+                class="bi bi-file-earmark-spreadsheet"></i><span class="sidebar-link-label">Reports</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn"
+          aria-label="Collapse or expand sidebar">
+          <i class="bi bi-layout-sidebar" id="sidebarCollapseIcon"></i>
+          <span class="sidebar-collapse-label" id="sidebarCollapseLabel">Collapse</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle navigation menu"
+            title="Toggle navigation">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <span class="topbar-app-name">Smart Mining Operation Management System</span>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <h1 class="topbar-page-title">Safety Management</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="dropdown">
+            <button type="button" class="topbar-profile-btn dropdown-toggle" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <span class="admin-avatar" data-user-initials>RK</span>
+              <span class="topbar-profile-meta text-start">
+                <span class="d-block admin-name" data-user-name>Rajesh Kulkarni</span>
+                <span class="d-block admin-role" data-user-role>Administrator</span>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li class="px-3 py-2 border-bottom">
+                <div class="fw-medium text-dark" data-user-name>Rajesh Kulkarni</div>
+                <div class="small text-muted" data-user-site>Bellary Iron Ore Complex</div>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item text-danger" data-action="logout">
+                  <i class="bi bi-box-arrow-right me-2"></i>Logout
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-action="logout" title="Logout">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="topbar-logout-label ms-1">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="summary-strip" aria-label="Safety status summary">
+          <div class="summary-cell">
+            <div class="summary-cell-label">Total Records</div>
+            <div class="summary-cell-value" id="safetyCountTotal">0</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-cell-label">Open / Investigating</div>
+            <div class="summary-cell-value" id="safetyCountOpen">0</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-cell-label">Accidents / Incidents</div>
+            <div class="summary-cell-value" id="safetyCountIncidents">0</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-cell-label">Resolved / Compliant</div>
+            <div class="summary-cell-value" id="safetyCountClosed">0</div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="toolbar-search">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control form-control-sm" id="safetySearch"
+                  placeholder="Search by ID, worker, location, description..." aria-label="Search safety records">
+              </div>
+              <select class="form-select form-select-sm toolbar-select" id="safetyTypeFilter"
+                aria-label="Filter by safety record type">
+                <option value="">All Record Types</option>
+                <option value="Safety Inspection">Safety Inspection</option>
+                <option value="Near Miss">Near Miss</option>
+                <option value="Minor Incident">Minor Incident</option>
+                <option value="Accident">Accident</option>
+                <option value="PPE Audit">PPE Audit</option>
+                <option value="Safety Training">Safety Training</option>
+              </select>
+              <select class="form-select form-select-sm toolbar-select" id="safetyStatusFilter"
+                aria-label="Filter by safety status">
+                <option value="">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="Under Investigation">Under Investigation</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Compliant">Compliant</option>
+              </select>
+              <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="safetyClearFiltersBtn">
+                <i class="bi bi-x-lg me-1"></i>Clear
+              </button>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="addSafetyBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add Safety Record
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Safety Record ID</th>
+                  <th>Worker Name</th>
+                  <th>Mining Location</th>
+                  <th>Record Type</th>
+                  <th>Record Date</th>
+                  <th>Safety Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="safetyTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="safetyTableSummary">Showing 0 of 0 safety records</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Safety Record Modal -->
+  <div class="modal fade" id="safetyFormModal" tabindex="-1" aria-labelledby="safetyFormModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="safetyFormModalTitle">Add Safety Record</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="safetyForm" novalidate>
+          <div class="modal-body">
+            <input type="hidden" id="safetyRecordId">
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label for="safetyIdInput" class="form-label">Safety Record ID <span
+                    class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="safetyIdInput" placeholder="e.g. SAF-5009" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="safetyWorkerName" class="form-label">Worker Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="safetyWorkerName" list="safetyWorkerOptions"
+                  placeholder="Select or type worker name" required>
+                <datalist id="safetyWorkerOptions"></datalist>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="safetyLocation" class="form-label">Mining Location <span
+                    class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="safetyLocation" placeholder="e.g. North Pit - Bench 4"
+                  required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="safetyType" class="form-label">Safety Record Type <span class="text-danger">*</span></label>
+                <select class="form-select" id="safetyType" required>
+                  <option value="">Select record type</option>
+                  <option value="Safety Inspection">Safety Inspection</option>
+                  <option value="Near Miss">Near Miss</option>
+                  <option value="Minor Incident">Minor Incident</option>
+                  <option value="Accident">Accident</option>
+                  <option value="PPE Audit">PPE Audit</option>
+                  <option value="Safety Training">Safety Training</option>
+                </select>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="safetyDate" class="form-label">Record Date <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" id="safetyDate" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="safetyStatus" class="form-label">Safety Status <span class="text-danger">*</span></label>
+                <select class="form-select" id="safetyStatus" required>
+                  <option value="Open">Open</option>
+                  <option value="Under Investigation">Under Investigation</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Compliant">Compliant</option>
+                </select>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12">
+                <label for="safetyDescription" class="form-label">Description <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="safetyDescription" rows="3"
+                  placeholder="Provide inspection findings, incident details, and corrective actions taken"
+                  required></textarea>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="safetySubmitBtn">Save Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Safety Record Details Modal -->
+  <div class="modal fade" id="safetyViewModal" tabindex="-1" aria-labelledby="safetyViewModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="safetyViewModalTitle">Safety Record Details</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="safetyViewBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="safetyViewEditBtn">Edit Record</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/safety.js"></script>
+</body>
+
+</html>

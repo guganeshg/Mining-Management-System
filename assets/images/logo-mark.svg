@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="Smart Mining Operation Management System Logo">
+  <rect width="36" height="36" rx="6" fill="#1d4ed8"/>
+  <path d="M18 6L29 12.5V23.5L18 30L7 23.5V12.5L18 6Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M11 19.5L18 15.5L25 19.5M11 23L18 19L25 23" fill="none" stroke="#bfdbfe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="18" cy="11.5" r="1.8" fill="#ffffff"/>
+</svg>
